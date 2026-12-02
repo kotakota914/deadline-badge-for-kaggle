@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Deadline Badge for Kaggle" },
+  "extDescription": {
+    "message": "Track Kaggle competition deadlines and see the days left on the toolbar badge."
+  },
+  "trackThis": { "message": "Track this competition" },
+  "updateThis": { "message": "Update deadline" },
+  "saved": { "message": "Saved." },
+  "noDeadline": { "message": "No upcoming deadline found on this page." },
+  "readError": { "message": "Could not read this page. Reload it and try again." },
+  "openCompetitionHint": {
+    "message": "Open a Kaggle competition page, then click this icon to track its deadline."
+  },
+  "emptyList": { "message": "No competitions tracked yet." },
+  "daysLeft": { "message": "$1 days left" },
+  "oneDayLeft": { "message": "1 day left" },
+  "hoursLeft": { "message": "$1 h left" },
+  "ended": { "message": "Ended" },
+  "remove": { "message": "Remove" }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1 data-i18n="extName"></h1>
+
+    <!-- Kaggle のコンペページを開いているときだけ表示する部分 -->
+    <section id="current" hidden>
+      <button id="track" type="button"></button>
+      <p id="status" role="status"></p>
+    </section>
+
+    <!-- それ以外のページを開いているときの案内 -->
+    <p id="hint" class="note" hidden data-i18n="openCompetitionHint"></p>
+
+    <ul id="list"></ul>
+    <p id="empty" class="note" hidden data-i18n="emptyList"></p>
+
+    <script src="shared.js"></script>
+    <script src="extract.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

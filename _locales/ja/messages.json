@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Deadline Badge for Kaggle" },
+  "extDescription": {
+    "message": "Kaggle コンペの締切を登録して、残り日数をツールバーのバッジに表示します。"
+  },
+  "trackThis": { "message": "このコンペを登録" },
+  "updateThis": { "message": "締切を更新" },
+  "saved": { "message": "登録しました。" },
+  "noDeadline": { "message": "このページには今後の締切が見つかりませんでした。" },
+  "readError": { "message": "ページを読み取れませんでした。再読み込みしてもう一度お試しください。" },
+  "openCompetitionHint": {
+    "message": "Kaggle のコンペページを開いてからこのアイコンをクリックすると、締切を登録できます。"
+  },
+  "emptyList": { "message": "登録済みのコンペはまだありません。" },
+  "daysLeft": { "message": "残り $1 日" },
+  "oneDayLeft": { "message": "残り 1 日" },
+  "hoursLeft": { "message": "残り $1 時間" },
+  "ended": { "message": "終了" },
+  "remove": { "message": "削除" }
+}

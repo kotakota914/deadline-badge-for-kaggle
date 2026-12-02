@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light dark;
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --line: #e0e3e7;
+  --bg: #ffffff;
+  --accent: #1a73e8;
+  --urgent: #d93025;
+  --soon: #b06000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #3c4043;
+    --bg: #202124;
+    --accent: #8ab4f8;
+    --urgent: #f28b82;
+    --soon: #fdd663;
+  }
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  font: 13px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#track {
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+#track:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#status {
+  min-height: 1.5em;
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 1行 = 左にコンペ名と日時、右に残り日数と削除ボタン */
+li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: 'title left remove' 'date left remove';
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+li a {
+  grid-area: title;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+li a:hover {
+  text-decoration: underline;
+}
+
+.date {
+  grid-area: date;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.left {
+  grid-area: left;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+li.urgent .left {
+  color: var(--urgent);
+}
+
+li.soon .left {
+  color: var(--soon);
+}
+
+li.ended .left,
+li.ended a {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.remove {
+  grid-area: remove;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--text);
+  background: var(--line);
+}
