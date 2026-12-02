@@ -86,6 +86,8 @@ flowchart LR
 | `background.js` | Service worker. Refreshes the badge every 30 minutes, on browser start, and whenever the saved data changes. |
 | `_locales/` | UI text in English and Japanese. |
 | `tests/` | Automated tests. |
+| `tools/make_icons.py` | Regenerates the icons. Pure Python, no dependencies. |
+| `store/` | Chrome Web Store listing text and images. |
 
 ### Reading the deadline
 
@@ -120,7 +122,10 @@ The extension requests no host permissions, so it has no standing access to any 
 
 - The extension collects no personal data and has no analytics.
 - It makes no network requests of its own.
+- When you click "Track this competition", it reads that competition's title and deadline from the page. It reads nothing else, and nothing without that click.
 - Your tracked competitions (name, URL, deadline) are stored in `chrome.storage.sync`. If you use Chrome sync, Chrome itself syncs that data across your signed-in browsers. It is not sent anywhere else.
+
+The full policy is in [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
@@ -140,11 +145,18 @@ What has been checked so far:
 | Deadline extraction | Run against live Kaggle pages in December 2026 (two active competitions and one without a deadline) |
 | Popup UI | Rendered with a mocked `chrome` API: track, remove, error, and empty states, in both themes and both languages |
 | Manifest | Accepted by Chrome 158 when packing the extension |
+| Real extension | Loaded as an unpacked extension in Chrome and checked by hand |
 
-To build a ZIP for the Chrome Web Store:
+To build a ZIP for the Chrome Web Store (only the files the extension needs at run time):
 
 ```bash
-zip -r deadline-badge-for-kaggle.zip manifest.json background.js extract.js shared.js popup.html popup.js popup.css _locales icons
+mkdir -p dist && zip -r dist/deadline-badge-for-kaggle-0.1.0.zip manifest.json background.js extract.js shared.js popup.html popup.js popup.css _locales icons
+```
+
+To regenerate the icons:
+
+```bash
+python3 tools/make_icons.py
 ```
 
 ## Known limitations

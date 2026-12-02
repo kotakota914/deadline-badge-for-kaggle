@@ -86,6 +86,8 @@ flowchart LR
 | `background.js` | サービスワーカー(裏で動く部分)。30分ごと、ブラウザ起動時、保存データの変更時にバッジを更新します。 |
 | `_locales/` | 英語と日本語の表示文言です。 |
 | `tests/` | 自動テストです。 |
+| `tools/make_icons.py` | アイコンを作り直すスクリプトです。外部ライブラリを使わない Python で書いています。 |
+| `store/` | Chrome ウェブストアの掲載文と画像です。 |
 
 ### 締切の読み取り方
 
@@ -120,7 +122,10 @@ Fri Jan 01 2027 08:59:00 GMT+0900 (日本標準時)
 
 - 個人情報の収集や利用状況の計測は行いません。
 - 拡張自身が外部と通信することはありません。
+- 「このコンペを登録」を押したときに、そのコンペの名前と締切をページから読み取ります。それ以外は読まず、押していないときは何も読みません。
 - 登録したコンペ(名前・URL・締切)は `chrome.storage.sync` に保存されます。Chrome の同期を使っている場合は、Chrome 自体がログイン中のブラウザ間でこのデータを同期します。それ以外の場所には送信されません。
+
+ポリシーの全文は [PRIVACY.md](PRIVACY.md) にあります。
 
 ## 開発
 
@@ -140,11 +145,18 @@ node --test
 | 締切の読み取り | 2026年12月時点の実際の Kaggle ページで実行(開催中の2コンペと、締切のない1コンペ) |
 | ポップアップの画面 | `chrome` API を模擬して描画。登録、削除、エラー、空の状態を、両テーマ・両言語で確認 |
 | manifest | Chrome 158 での拡張のパッケージ化が通ることを確認 |
+| 実際の拡張としての動作 | パッケージ化されていない拡張として Chrome に読み込み、手動で確認 |
 
-Chrome ウェブストア提出用の ZIP は次のコマンドで作れます。
+Chrome ウェブストア提出用の ZIP は次のコマンドで作れます(拡張の動作に必要なファイルだけを入れます)。
 
 ```bash
-zip -r deadline-badge-for-kaggle.zip manifest.json background.js extract.js shared.js popup.html popup.js popup.css _locales icons
+mkdir -p dist && zip -r dist/deadline-badge-for-kaggle-0.1.0.zip manifest.json background.js extract.js shared.js popup.html popup.js popup.css _locales icons
+```
+
+アイコンは次のコマンドで作り直せます。
+
+```bash
+python3 tools/make_icons.py
 ```
 
 ## 既知の制限

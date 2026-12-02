@@ -8,3 +8,9 @@
 
 # Node.js
 node_modules/
+
+# Build output
+dist/
+
+# Python
+__pycache__/
